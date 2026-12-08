@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayNova — Free Unblocked Online Games</title>
+    <meta name="description" content="Play free instant browser games online without downloading. Action, Puzzle, Racing, and Arcade games.">
+    <meta name="theme-color" content="#090d16">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PlayNova - Free Online Browser Games">
+    <meta property="og:description" content="Play free browser games instantly. Discover Action, Puzzle, Racing and Arcade games on PlayNova.">
+    <meta property="og:site_name" content="PlayNova">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PlayNova - Free Online Browser Games">
+    <meta name="twitter:description" content="Play free online browser games without downloading.">
+
+    <meta name="robots" content="index, follow">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #131b2e;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --gold: #fbbf24;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); }
+
+        nav {
+            background: rgba(19, 27, 46, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 24px; font-weight: 800; background: linear-gradient(90deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .search-bar {
+            flex: 1;
+            max-width: 420px;
+            display: flex;
+            background: #1e293b;
+            border-radius: 99px;
+            padding: 8px 16px;
+            border: 1px solid #334155;
+        }
+        .search-bar input { background: transparent; border: none; color: white; width: 100%; outline: none; font-size: 14px; }
+        .player-tag { display: flex; align-items: center; gap: 8px; background: #1e293b; padding: 6px 14px; border-radius: 99px; border: 1px solid #334155; font-size: 13px; }
+        .player-tag input { background: transparent; border: none; color: var(--gold); font-weight: bold; width: 85px; outline: none; }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+
+        .hero {
+            background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);
+            border-radius: 18px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            border: 1px solid #4338ca;
+        }
+        .hero h1 { font-size: 26px; margin-bottom: 8px; }
+        .hero p { color: #c7d2fe; font-size: 15px; }
+
+        .ad-banner {
+            background: #111827;
+            border: 1px dashed #374151;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 12px;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .categories { display: flex; gap: 10px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 6px; }
+        .cat-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid #1e293b;
+            padding: 9px 20px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .cat-btn:hover, .cat-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+        .content-layout { display: grid; grid-template-columns: 3fr 1fr; gap: 24px; }
+        @media (max-width: 900px) { .content-layout { grid-template-columns: 1fr; } }
+
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            transition: transform 0.25s, border-color 0.25s;
+            cursor: pointer;
+        }
+        .game-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .thumb-wrap { position: relative; height: 140px; overflow: hidden; background: #1e293b; }
+        .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .game-card:hover .thumb-wrap img { transform: scale(1.06); }
+        .rating-pill {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.75);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .card-body { padding: 14px; }
+        .cat-label { font-size: 11px; color: #818cf8; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+        .game-name { font-size: 16px; font-weight: 700; margin: 6px 0 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .play-btn {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .play-btn:hover { background: var(--accent-hover); }
+
+        .sidebar-card { background: var(--bg-card); border-radius: 14px; padding: 20px; border: 1px solid #1e293b; height: fit-content; }
+        .sidebar-card h3 { font-size: 18px; margin-bottom: 16px; color: var(--gold); }
+        .lb-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #0f172a; border-radius: 8px; margin-bottom: 10px; font-size: 13px; }
+
+        #player-modal { display: none; position: fixed; inset: 0; background: #000; z-index: 100; flex-direction: column; }
+        .player-bar { background: #131b2e; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; }
+
+        .player-bar {
+            background: #131b2e;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        #modal-title {
+            color: #818cf8;
+            font-size: 16px;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-fullscreen,
+        .btn-exit {
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-fullscreen {
+            background: #4f46e5;
+        }
+
+        .btn-fullscreen:hover {
+            background: #4338ca;
+        }
+
+        .btn-exit {
+            background: #ef4444;
+        }
+
+        .btn-exit:hover {
+            background: #dc2626;
+        }
+
+        #game-frame {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            border: none;
+            background: #000;
+        }
+
+        @media (max-width: 600px) {
+            .player-bar {
+                padding: 10px;
+            }
+
+            .player-controls {
+                gap: 6px;
+            }
+
+            .btn-fullscreen,
+            .btn-exit {
+                padding: 8px;
+                font-size: 11px;
+            }
+        }
+
+        .btn-demo-score { background: #10b981; color: white; border: none; padding: 7px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-right: 10px; font-size: 13px; }
+        .btn-exit { background: #ef4444; color: white; border: none; padding: 7px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        #game-frame { width: 100%; flex: 1; border: none; background: #000; }
+        
+        .details-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(0, 0, 0, 0.85);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .details-card {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            background: #131b2e;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .details-card > img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background: #1e293b;
+        }
+
+        .details-content {
+            padding: 24px;
+        }
+
+        .details-content h2 {
+            margin: 10px 0;
+            font-size: 25px;
+        }
+
+        .details-rating {
+            color: #fbbf24;
+        }
+
+        .details-description {
+            color: #94a3b8;
+            margin: 16px 0;
+            line-height: 1.6;
+        }
+
+        .details-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 12px;
+            cursor: pointer;
+        }
+
+        .details-play-btn {
+            width: 100%;
+            padding: 13px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .details-play-btn:hover {
+            background: #4f46e5;
+        }
+
+        @media (max-width: 600px) {
+            .details-card > img {
+                height: 190px;
+            }
+
+            .details-content {
+                padding: 18px;
+            }
+        }
+
+    /* Game Library Header */
+    .library-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .library-title {
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    .library-subtitle {
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .results-count {
+        color: #c7d2fe;
+        background: rgba(99, 102, 241, 0.15);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .library-message {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 45px 20px;
+        color: var(--text-muted);
+        background: var(--bg-card);
+        border: 1px solid #1e293b;
+        border-radius: 14px;
+    }
+
+    .library-message h3 {
+        color: white;
+        margin-bottom: 8px;
+    }
+
+    @media (max-width: 600px) {
+        .library-heading {
+            align-items: flex-start;
+        }
+
+        .library-title {
+            font-size: 19px;
+        }
+    }
+        .featured-section {
+        margin-bottom: 30px;
+    }
+
+    .featured-heading {
+        margin-bottom: 16px;
+    }
+
+    .featured-heading h2 {
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    .featured-heading p {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 18px;
+    }
+    .recent-section {
+            margin-bottom: 30px;
+        }
+
+        .recent-heading {
+            margin-bottom: 16px;
+        }
+
+        .recent-heading h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .recent-heading p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .recent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">⚡ PlayNova</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search instant games..." onkeyup="handleSearch()">
+        </div>
+        <div class="player-tag">
+            <span>👤</span>
+            <input type="text" id="username" value="Gamer_01">
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Instant Browser Games. Zero Downloads.</h1>
+            <p>Play top-rated Action, Puzzle, Racing, and Arcade games directly in your browser.</p>
+        </div>
+
+        <div class="ad-banner">ADVERTISEMENT SPACE (728x90 LEADERBOARD BANNER)</div>
+
+        <div class="categories">
+            <button class="cat-btn active" onclick="filterCategory('All', this)">🔥 All Games</button>
+            <button class="cat-btn" onclick="filterCategory('Action', this)">⚔️ Action</button>
+            <button class="cat-btn" onclick="filterCategory('Puzzle', this)">🧩 Puzzle</button>
+            <button class="cat-btn" onclick="filterCategory('Arcade', this)">🕹️ Arcade</button>
+            <button class="cat-btn" onclick="filterCategory('Racing', this)">🏎️ Racing</button>
+            <button class="cat-btn" onclick="filterCategory('Sports', this)">⚽ Sports</button>
+        </div>
+        <section class="featured-section">
+        <div class="featured-heading">
+            <div>
+                <h2>⭐ Featured Games</h2>
+                <p>Handpicked games you should try.</p>
+            </div>
+        </div>
+
+        <div id="featured-games" class="featured-grid">
+            <p>Loading featured games...</p>
+        </div>
+    </section>
+        
+        <section class="recent-section" id="recent-section" hidden>
+        <div class="recent-heading">
+            <div>
+                <h2>🕹️ Recently Played</h2>
+                <p>Continue playing your favourite games.</p>
+            </div>
+        </div>
+
+        <div id="recent-games" class="recent-grid"></div>
+    </section>
+        <div class="content-layout">
+            <div>
+            <div class="library-heading">
+                <div>
+                    <h2 class="library-title">Explore Games 🎮</h2>
+                    <p class="library-subtitle">
+                        Discover your next favourite game.
+                    </p>
+                </div>
+
+                <span class="results-count" id="games-count">
+                    Loading...
+                </span>
+            </div>
+
+            <div id="games-grid" class="games-grid">
+                <div class="library-message">
+                    Loading games...
+                </div>
+            </div>
+        </div>
+
+            <div class="sidebar-card">
+                <h3>🏆 Global Leaderboard</h3>
+                <div id="leaderboard-list"></div>
+                <div class="ad-banner" style="margin-top: 20px; margin-bottom: 0; height: 220px; display: flex; align-items: center; justify-content: center;">
+                    SIDEBAR AD (300x250)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+<div id="game-details-modal" class="details-overlay">
+    <div class="details-card">
+        <button class="details-close" onclick="closeGameDetails()">
+            ✕
+        </button>
+
+        <img id="details-thumbnail" src="" alt="Game thumbnail">
+
+        <div class="details-content">
+            <span id="details-category" class="cat-label"></span>
+
+            <h2 id="details-title"></h2>
+
+            <p id="details-rating"></p>
+
+            <p class="details-description" id="details-description">
+                Get ready to play this game on PlayNova.
+            </p>
+
+            <button class="details-play-btn" onclick="playSelectedGame()">
+                ▶ Play Now
+            </button>
+        </div>
+    </div>
+</div>
+
+    <div id="player-modal">
+        <div class="player-bar">
+            <strong id="modal-title">Playing Game</strong>
+
+            <div class="player-controls">
+                <button
+                    class="btn-fullscreen"
+                    onclick="toggleFullscreen()"
+                >
+                    ⛶ Fullscreen
+                </button>
+
+                <button
+                    class="btn-exit"
+                    onclick="closePlayer()"
+                >
+                    ✕ Exit Game
+                </button>
+            </div>
+        </div>
+
+        <iframe
+            id="game-frame"
+            src=""
+            title="PlayNova Game Player"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+        ></iframe>
+    </div>
+
+
+    <script>
+        let currentCat = 'All';
+        let activeGameName = '';
+        let selectedGame = null;
+        const RECENT_GAMES_KEY = 'playnova_recent_games';
+
+        
+        async function fetchGames(category = 'All', search = '') {
+            const grid = document.getElementById('games-grid');
+            const count = document.getElementById('games-count');
+
+            grid.innerHTML = `
+                <div class="library-message">
+                    <h3>Loading Games...</h3>
+                    <p>Please wait while we load your games.</p>
+                </div>
+            `;
+
+            try {
+                const url = `/api/games?category=${encodeURIComponent(category)}&search=${encodeURIComponent(search)}`;
+
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error('Unable to load games.');
+                }
+
+                const data = await response.json();
+                const games = Array.isArray(data.games) ? data.games : [];
+
+                grid.replaceChildren();
+                count.textContent = `${games.length} Games`;
+
+                if (games.length === 0) {
+                    grid.innerHTML = `
+                        <div class="library-message">
+                            <h3>No Games Found</h3>
+                            <p>Try another search or category.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                games.forEach(game => {
+                    const card = document.createElement('div');
+                    card.className = 'game-card';
+
+                    const thumbWrap = document.createElement('div');
+                    thumbWrap.className = 'thumb-wrap';
+
+                    if (game.thumbnail) {
+                        const img = document.createElement('img');
+                        img.src = game.thumbnail;
+                        img.alt = game.title || 'Game thumbnail';
+                        img.loading = 'lazy';
+
+                        img.onerror = () => {
+                            img.remove();
+                        };
+
+                        thumbWrap.appendChild(img);
+                    }
+
+                    if (game.rating !== null && game.rating !== undefined && game.rating !== '') {
+                        const rating = document.createElement('span');
+                        rating.className = 'rating-pill';
+                        rating.textContent = `★ ${game.rating}`;
+                        thumbWrap.appendChild(rating);
+                    }
+
+                    const body = document.createElement('div');
+                    body.className = 'card-body';
+
+                    const categoryLabel = document.createElement('div');
+                    categoryLabel.className = 'cat-label';
+                    categoryLabel.textContent = game.category || 'Arcade';
+
+                    const title = document.createElement('div');
+                    title.className = 'game-name';
+                    title.textContent = game.title || 'Untitled Game';
+
+                    const button = document.createElement('button');
+                    button.className = 'play-btn';
+                    button.textContent = '▶ Play Now';
+
+                    body.append(categoryLabel, title, button);
+                    card.append(thumbWrap, body);
+
+                    card.addEventListener('click', () => openGameDetails(game));
+
+                    grid.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Game loading error:', error);
+
+                count.textContent = 'Unavailable';
+
+                grid.innerHTML = `
+                    <div class="library-message">
+                        <h3>Unable to Load Games</h3>
+                        <p>Please refresh the page and try again.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function saveRecentlyPlayed(game) {
+            if (!game || !game.id) return;
+
+            let recentGames = [];
+
+            try {
+                recentGames = JSON.parse(
+                    localStorage.getItem(RECENT_GAMES_KEY) || '[]'
+                );
+
+                if (!Array.isArray(recentGames)) {
+                    recentGames = [];
+                }
+            } catch {
+                recentGames = [];
+            }
+
+            recentGames = recentGames.filter(item => item.id !== game.id);
+
+            recentGames.unshift({
+                id: game.id,
+                title: game.title || 'Untitled Game',
+                category: game.category || 'Arcade',
+                thumbnail: game.thumbnail || '',
+                description: game.description || '',
+                play_url: game.play_url
+            });
+
+            recentGames = recentGames.slice(0, 4);
+
+            try {
+                localStorage.setItem(
+                    RECENT_GAMES_KEY,
+                    JSON.stringify(recentGames)
+                );
+            } catch (error) {
+                console.warn('Could not save recently played games:', error);
+            }
+
+            renderRecentlyPlayed(recentGames);
+        }
+
+
+        function renderRecentlyPlayed(games = null) {
+            const section = document.getElementById('recent-section');
+            const container = document.getElementById('recent-games');
+
+            if (!section || !container) return;
+
+            if (games === null) {
+                try {
+                    games = JSON.parse(
+                        localStorage.getItem(RECENT_GAMES_KEY) || '[]'
+                    );
+                } catch {
+                    games = [];
+                }
+            }
+
+            if (!Array.isArray(games) || games.length === 0) {
+                section.hidden = true;
+                container.replaceChildren();
+                return;
+            }
+
+            section.hidden = false;
+            container.replaceChildren();
+
+            games.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+
+                const imageWrapper = document.createElement('div');
+                imageWrapper.className = 'thumb-wrap';
+
+                if (game.thumbnail) {
+                    const image = document.createElement('img');
+                    image.src = game.thumbnail;
+                    image.alt = game.title || 'Game thumbnail';
+                    image.loading = 'lazy';
+                    image.onerror = () => image.remove();
+
+                    imageWrapper.appendChild(image);
+                }
+
+                const body = document.createElement('div');
+                body.className = 'card-body';
+
+                const category = document.createElement('div');
+                category.className = 'cat-label';
+                category.textContent = game.category || 'Arcade';
+
+                const title = document.createElement('div');
+                title.className = 'game-name';
+                title.textContent = game.title || 'Untitled Game';
+
+                const button = document.createElement('button');
+                button.className = 'play-btn';
+                button.textContent = '▶ Play Again';
+
+                body.append(category, title, button);
+                card.append(imageWrapper, body);
+
+                card.addEventListener('click', () => {
+                    openGameDetails(game);
+                });
+
+                container.appendChild(card);
+            });
+        }
+        async function loadFeaturedGames() {
+            const container = document.getElementById('featured-games');
+
+            try {
+                const response = await fetch('/api/games');
+
+                if (!response.ok) {
+                    throw new Error('Failed to load featured games');
+                }
+
+                const data = await response.json();
+                const games = Array.isArray(data.games)
+                    ? data.games.slice(0, 4)
+                    : [];
+
+                container.replaceChildren();
+
+                if (games.length === 0) {
+                    container.textContent = 'No featured games available.';
+                    return;
+                }
+
+                games.forEach(game => {
+                    const card = document.createElement('div');
+                    card.className = 'game-card';
+
+                    const imageWrapper = document.createElement('div');
+                    imageWrapper.className = 'thumb-wrap';
+
+                    if (game.thumbnail) {
+                        const image = document.createElement('img');
+                        image.src = game.thumbnail;
+                        image.alt = game.title || 'Featured game';
+                        image.loading = 'lazy';
+                        image.onerror = () => image.remove();
+
+                        imageWrapper.appendChild(image);
+                    }
+
+                    const body = document.createElement('div');
+                    body.className = 'card-body';
+
+                    const category = document.createElement('div');
+                    category.className = 'cat-label';
+                    category.textContent = game.category || 'Arcade';
+
+                    const title = document.createElement('div');
+                    title.className = 'game-name';
+                    title.textContent = game.title || 'Untitled Game';
+
+                    const button = document.createElement('button');
+                    button.className = 'play-btn';
+                    button.textContent = '▶ Play Now';
+
+                    body.append(category, title, button);
+                    card.append(imageWrapper, body);
+
+                    card.addEventListener('click', () => openGameDetails(game));
+
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Featured games error:', error);
+                container.textContent = 'Unable to load featured games.';
+            }
+        }
+        function filterCategory(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            fetchGames(currentCat, document.getElementById('searchInput').value);
+        }
+
+        let searchTimeout;
+
+        function handleSearch() {
+            clearTimeout(searchTimeout);
+
+            searchTimeout = setTimeout(() => {
+                const query = document
+                    .getElementById('searchInput')
+                    .value
+                    .trim();
+
+                fetchGames(currentCat, query);
+            }, 350);
+        }
+        
+        function openGameDetails(game) {
+            selectedGame = game;
+
+            document.getElementById("details-title").textContent = game.title;
+            document.getElementById("details-category").textContent = game.category;
+            document.getElementById("details-rating").textContent =
+                game.rating !== null && game.rating !== undefined && game.rating !== ''
+                    ? `★ ${game.rating}`
+                    : 'Rating not available';
+            document.getElementById("details-description").textContent =
+                game.description || "Play this game instantly on PlayNova. No download required.";
+            const thumbnail = document.getElementById("details-thumbnail");
+            thumbnail.src = game.thumbnail || "https://placehold.co/600x300?text=PlayNova";
+            thumbnail.alt = game.title;
+
+            thumbnail.onerror = function () {
+                this.onerror = null;
+                this.src = "https://placehold.co/600x300?text=PlayNova";
+            };
+
+            document.getElementById("game-details-modal").style.display = "flex";
+        }
+
+        function closeGameDetails() {
+            document.getElementById("game-details-modal").style.display = "none";
+            selectedGame = null;
+        }
+
+        function playSelectedGame() {
+            if (!selectedGame) return;
+
+            const game = selectedGame;
+            saveRecentlyPlayed(game);
+            closeGameDetails();
+            launchGame(game.title, game.play_url);
+        }
+
+        function launchGame(title, url) {
+            activeGameName = title;
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('game-frame').src = url;
+            document.getElementById('player-modal').style.display = 'flex';
+        }
+
+        function closePlayer() {
+            document.getElementById('game-frame').src = '';
+            document.getElementById('player-modal').style.display = 'none';
+            loadLeaderboard();
+        }
+
+        async function toggleFullscreen() {
+            const gameFrame = document.getElementById("game-frame");
+
+            try {
+                if (!document.fullscreenElement) {
+                    await gameFrame.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                console.error("Fullscreen error:", error);
+            }
+        }
+
+        window.addEventListener('message', async function(event) {
+            const data = event.data;
+            if (data && (data.type === 'GAME_OVER' || data.score !== undefined)) {
+                const user = document.getElementById('username').value || 'Guest';
+                await fetch('/api/submit-score', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: user, game_id: activeGameName, score: data.score })
+                });
+                loadLeaderboard();
+            }
+        });
+
+        async function submitRandomScore() {
+            const score = Math.floor(Math.random() * 3500) + 500;
+            const user = document.getElementById('username').value || 'Guest';
+            await fetch('/api/submit-score', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: user, game_id: activeGameName, score: score })
+            });
+            loadLeaderboard();
+        }
+
+        async function loadLeaderboard() {
+            const res = await fetch('/api/leaderboard');
+            const data = await res.json();
+            const box = document.getElementById('leaderboard-list');
+            box.innerHTML = '';
+            data.top_players.forEach((p, idx) => {
+                box.innerHTML += `
+                    <div class="lb-item">
+                        <span><b>#${idx + 1} ${p.user_id}</b><br><small style="color:#64748b">${p.game_id}</small></span>
+                        <span style="color:#fbbf24; font-weight:bold;">${p.score}</span>
+                    </div>
+                `;
+            });
+        }
+
+        fetchGames();
+        loadFeaturedGames();
+        loadLeaderboard();
+        renderRecentlyPlayed();
+    </script>
+    <script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", async () => {
+            try {
+                const registration =
+                    await navigator.serviceWorker.register(
+                        "/service-worker.js"
+                    );
+
+                console.log("PlayNova PWA registered:", registration.scope);
+            } catch (error) {
+                console.error("PWA registration failed:", error);
+            }
+        });
+    }
+</script>
+</body>
+</html>
